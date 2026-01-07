@@ -1,120 +1,196 @@
-# Lab: Product Dashboard Manager
+# Product Dashboard Manager 
 
-## Introduction
+A dynamic product dashboard built with React that allows users to view, filter, and manage products in an e-commerce platform.
 
-Your company is developing an **e-commerce platform**, and you have been assigned to create a **Product Dashboard**. This dashboard will dynamically display a list of products, allow users to filter products by availability, and apply **conditional rendering** to display different UI states.
+![Product Dashboard Screenshot](./productdashboard.png)
 
-Your goal is to structure the React components, apply styles using **CSS Modules and Material UI**, and ensure that the dashboard passes all pre-written automated tests using **Jest and React Testing Library**.
+## Features
 
----
+- **Product Display** - View all products with name, price, and stock status
+- **Dynamic Filtering** - Filter products by availability (All, In Stock, Out of Stock)
+- **Conditional Styling** - Out-of-stock products display with distinct styling
+- **Delete Products** - Remove products from the dashboard
+- **Responsive Design** - Works seamlessly on all screen sizes
+- **Real-time Updates** - Product list updates instantly when filtered or deleted
 
-## **Challenge**
-1. Update Existing Element of the title
-2. Create New Elements for each product
+## Technologies Used
 
-## **Bonus Challenge**
-3. Delete Element
+- **React 18** - UI framework with hooks (useState)
+- **Vite** - Fast build tool and dev server
+- **CSS3** - Custom styling with hover effects
+- **Vitest** - Testing framework
+- **React Testing Library** - Component testing
+- **JSON Server** - Mock REST API for product data
 
----
+## Prerequisites
 
-## **Instructions**
+- Node.js (v14 or higher)
+- npm (comes with Node.js)
 
-### **1️⃣ Fork and Clone the Repository**  
-1. Go to the provided **GitHub repository link**.
-2. **Fork** the repository to your GitHub account.
-3. **Clone** the forked repository to your local machine:
-   ```sh
-   git clone <your-forked-repository-url>
-   cd product-dashboard
-   ```
-4. Open the project in **VSCode**.
-5. Run the following command to install all necessary dependencies:
-   ```sh
-   npm install
-   ```
+## Setup Instructions
 
-### **2️⃣ Update Existing Element**
-- Modify the existing **header** element to display the **Product Dashboard title**.
-- Select the **DOM element** with the ID of `header`.
-- Store it in a variable called `dashboardTitle`.
-- Change the **textContent** of `dashboardTitle` to **"Product Dashboard"**.
-
-### **3️⃣ Create New Elements for Each Product**
-- Loop through every product in the dataset.
-- Each product is stored in an **array**.
-- Inside the loop, create and configure the following **new elements**:
-  - **`div` element (`productContainer`)** to hold product details.
-  - **`h3` element (`productTitle`)** to display the product name.
-  - **`p` element (`productPrice`)** to show the product's price.
-  - **`p` element (`productAvailability`)** to indicate if the product is **in stock or out of stock**.
-  - **`img` element (`productImage`)** to display the product image.
-
-### **4️⃣ Append Elements to the DOM**
-- Select the element with the ID `product-list` and store it in a variable called `productList`.
-- Append `productTitle`, `productPrice`, `productAvailability`, and `productImage` to `productContainer`.
-- Append `productContainer` to `productList`.
-
-### **5️⃣ Implement Conditional Rendering**
-- Products that are **out of stock** should be **styled differently**.
-- Use **CSS Modules** to apply a different background color to out-of-stock items.
-
----
-
-## **Bonus Challenge: Delete Element**
-- Implement a feature that allows users to **remove a product** from the dashboard.
-- Add a **"Remove" button** next to each product.
-- When clicked, the button should **delete the product element** from the page.
-
----
-
-## **BONUS: Remove Elements from the DOM**
-
-We know how to add elements and change their attributes. What if we want to
-remove an element from a page?
-
-### `removeChild()`
-
-We use `removeChild()`, as you might guess, to remove a particular child of an
-element:
-
-```js
-someElement.removeChild(someChildElement);
+### 1. Clone the repository
+```bash
+git clone <https://github.com/Shobinn24/product-dashboard.git>
+cd lab-product-dashboard-vite
 ```
 
-Let's take a look at a more complex example:
-
-```js
-const productList = document.getElementById("product-list");
-const firstProduct = productList.querySelector("div:first-child");
-productList.removeChild(firstProduct);
+### 2. Install dependencies
+```bash
+npm install
 ```
 
-Here you can see the power of `querySelector()`: we can use it to find the
-first product in the list. We then pass that element as the argument to our
-`removeChild` method, which removes it from the dashboard.
-
-What if we want to remove the entire product list?
-
-### `element.remove()`
-
-We can just call `remove()` on the element itself:
-
-```js
-productList.remove();
+### 3. Start the JSON Server (Terminal 1)
+```bash
+npm run server
 ```
 
-And it's gone!
+This starts the mock API server on `http://localhost:4000`
 
----
+### 4. Start the development server (Terminal 2)
+```bash
+npm run dev
+```
 
-## **Resources**
+This starts the Vite dev server on `http://localhost:5173`
 
-- [React Documentation](https://react.dev)
-- [CSS Modules Documentation](https://github.com/css-modules/css-modules)
-- [Material UI Documentation](https://mui.com)
-- [Jest Testing Framework](https://jestjs.io/)
-- [React Testing Library](https://testing-library.com)
-- [document.createElement()](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement)
-- [append()](https://developer.mozilla.org/en-US/docs/Web/API/Element/append)
-- [removeChild()](https://developer.mozilla.org/en-US/docs/Web/API/Node/removeChild)
-- [element.remove()](https://developer.mozilla.org/en-US/docs/Web/API/ChildNode/remove)
+### 5. Open in browser
+
+Navigate to `http://localhost:5173`
+
+## Running Tests
+```bash
+npm test
+```
+
+All tests should pass:
+- ✓ Renders product dashboard title
+- ✓ Displays all products initially
+- ✓ Applies conditional styling for out-of-stock products
+- ✓ Removes product from dashboard when "Remove" button is clicked
+
+## Project Structure
+```
+lab-product-dashboard-vite/
+├── src/
+│   ├── components/
+│   │   ├── ProductList.jsx       # Lists all products
+│   │   ├── ProductCard.jsx       # Individual product card
+│   ├── styles/
+│   │   └── ProductCard.css       # Product card styling
+│   ├── __tests__/
+│   │   └── indexTest.test.jsx    # Component tests
+│   ├── App.jsx                   # Main app component
+│   ├── App.css                   # App styling
+│   └── main.jsx                  # App entry point
+├── db.json                       # Mock product data
+├── package.json
+└── README.md
+```
+
+## Component Architecture
+
+### Component Tree
+```
+App (Parent - manages state)
+├── Filter Buttons (inline)
+└── ProductList (Child - receives products array)
+    └── ProductCard (Child - receives individual product)
+```
+
+### Data Flow
+- **Parent → Child (Props):** App passes filtered products array to ProductList, which passes individual products to ProductCard
+- **Child → Parent (Callbacks):** ProductCard calls onDelete function to update App's state
+- **State Management:** All product data and filter state managed in App component
+
+## Key Concepts Demonstrated
+
+### 1. State Management
+```javascript
+const [products, setProducts] = useState(initialProducts);
+const [filter, setFilter] = useState('all');
+```
+
+### 2. Array Filtering
+```javascript
+const filteredProducts = products.filter(product => {
+  if (filter === 'all') return true;
+  if (filter === 'inStock') return product.inStock === true;
+  if (filter === 'outOfStock') return product.inStock === false;
+  return true;
+});
+```
+
+### 3. Conditional Rendering & Styling
+```javascript
+<div className={product.inStock ? 'card' : 'card outOfStockClass'}>
+```
+
+### 4. Props Usage
+- ProductList receives `products` array and `onDelete` function
+- ProductCard receives individual `product` object and `onDelete` callback
+
+### 5. Event Handling
+```javascript
+const deleteProduct = (id) => {
+  setProducts(products.filter(product => product.id !== id));
+};
+```
+
+## Features Breakdown
+
+### Filter Functionality
+- Click "All Products" to view all items
+- Click "In Stock" to show only available products
+- Click "Out of Stock" to show only unavailable products
+- Active filter button highlights with color
+
+### Conditional Styling
+- In-stock products: White background, green status text
+- Out-of-stock products: Pink background, red status text, reduced opacity
+- Hover effects on all product cards
+
+### Delete Feature (Bonus)
+- Each product has a "Remove Product" button
+- Clicking removes the product from the dashboard
+- State updates immediately without page reload
+
+## Responsive Design
+
+The dashboard is fully responsive:
+- **Desktop** - Multi-column grid layout
+- **Mobile** - Single column with adjusted padding
+
+## Testing
+
+Tests verify:
+1. **Title Rendering** - Dashboard title displays correctly
+2. **Product Display** - All products render on initial load
+3. **Conditional Styling** - Out-of-stock products have correct CSS class
+4. **Delete Functionality** - Products can be removed from the dashboard
+
+## Future Enhancements
+
+- Add product editing functionality
+- Implement search by product name
+- Add sorting (by price, name, etc.)
+- Persist deleted products to backend
+- Add product images
+- Create "Add New Product" form
+- Implement pagination for large product lists
+
+## Author
+
+Shobinn Clark
+- GitHub: [@shobinn24](https://github.com/shobinn24)
+
+## License
+
+This project is part of the Flatiron School Full-Stack Software Engineering curriculum.
+
+## Acknowledgments
+
+- Built as part of Full-Stack Software Engineering bootcamp at Flatiron School
+- React documentation: https://react.dev
+- Vite documentation: https://vitejs.dev
+- Testing Library: https://testing-library.com
